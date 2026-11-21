@@ -1,0 +1,22 @@
+{
+  "version": "1",
+  "fingerprint": "80e86da3d4ab80d8b470585bb685848751df65c6bebc294e1304d227599902e6",
+  "files": [
+    "social/xiaohongshu/01-cover.png",
+    "social/xiaohongshu/02-01-frequency-preservative.png",
+    "social/xiaohongshu/03-02-after-opening.png",
+    "social/xiaohongshu.txt",
+    "social/xiaohongshu.sources.txt",
+    "social/xiaohongshu.zip",
+    "social/douyin/01-cover.png",
+    "social/douyin/02-01-frequency-preservative.png",
+    "social/douyin/03-02-after-opening.png",
+    "social/douyin.txt",
+    "social/douyin.sources.txt",
+    "social/douyin.zip",
+    "social.html"
+  ],
+  "status": "draft",
+  "ai_label": "yes",
+  "human_input": "待本人补充判断并审读"
+}

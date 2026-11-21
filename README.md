@@ -28,3 +28,28 @@ python skills/bailongmen-dry-eye/scripts/render_bailongmen.py <文章.md> galler
 可选排版：`layout-yihui-interview`（问答稿）、`layout-current`、`layout-yihui-sakura`、`layout-yihui-mint`、`layout-yihui-lavender`。
 
 文章只做健康科普，不替代面诊；不推荐具体品牌、商品或机构。
+
+## 小红书与抖音图文包
+
+每次电脑同步已配齐图的公众号文章时，会同时调用 `tools/generate_social.py`，生成：
+
+- `social.html`：小红书 / 抖音切换、复制标题和正文、查看来源及下载。
+- `social/xiaohongshu/`：1080 × 1440（3:4）PNG 图卡。
+- `social/douyin/`：1080 × 1920（9:16）PNG 图卡。
+- `social/xiaohongshu.zip`、`social/douyin.zip`：按编号排列的图卡、文案、来源和 `originals/` 公众号原图。
+- `social/*.txt`：纯文本文案与引用来源；`manifest.json` 用于输入指纹及增量生成。
+
+首页每篇文章旁边提供公众号、小红书和抖音入口。图卡完整嵌入公众号原图，等比缩放而不裁切医学标签；不调用生图服务，不修改原图，不生成视频，不登录或自动发布到社交平台。
+
+文案通过规则提取原稿的完整结论段，保留「可能」「但」等限定语并带回引用，不调用语言模型改写。它是供人工编辑的初稿，不保证平台发布审核通过，也没有重新独立核验原稿医学来源。必须由本人审读医学表述与图中文字、补充本人判断，并按平台要求开启 AI 内容声明后再手动发布。
+
+依赖与手动生成：
+
+```powershell
+python -m pip install -r tools/requirements.txt
+python tools/generate_social.py
+python tools/sync_from_workbench.py <personal-workbench目录> --dry-run --refresh
+python -m unittest discover -s tools -p "test_*.py" -v
+```
+
+`--refresh` 重新渲染已存在的公众号页面，用于更新导航；`--dry-run` 只在本地生成，不拉取、不提交、不推送。中文字体依次尝试 Windows 微软雅黑 / 黑体、Linux Noto Sans CJK 和 macOS 苹方。缺图、图片解码失败或引用不闭环时，该篇不会生成新的两平台图文包；其余公众号文章同步不受影响。

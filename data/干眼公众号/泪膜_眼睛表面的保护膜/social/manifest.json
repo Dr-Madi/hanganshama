@@ -1,0 +1,24 @@
+{
+  "version": "1",
+  "fingerprint": "d84eb50510b27f33a44de8149a21661ed30202a513eed5c39e462f1ed86f7b7c",
+  "files": [
+    "social/xiaohongshu/01-cover.png",
+    "social/xiaohongshu/02-01-tear-film-layers.png",
+    "social/xiaohongshu/03-02-blink-cycle.png",
+    "social/xiaohongshu/04-03-layer-to-type.png",
+    "social/xiaohongshu.txt",
+    "social/xiaohongshu.sources.txt",
+    "social/xiaohongshu.zip",
+    "social/douyin/01-cover.png",
+    "social/douyin/02-01-tear-film-layers.png",
+    "social/douyin/03-02-blink-cycle.png",
+    "social/douyin/04-03-layer-to-type.png",
+    "social/douyin.txt",
+    "social/douyin.sources.txt",
+    "social/douyin.zip",
+    "social.html"
+  ],
+  "status": "draft",
+  "ai_label": "yes",
+  "human_input": "待本人补充判断并审读"
+}

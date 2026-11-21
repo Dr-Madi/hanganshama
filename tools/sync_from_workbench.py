@@ -23,6 +23,8 @@ import sys
 import urllib.parse
 from pathlib import Path
 
+from generate_social import generate as generate_social
+
 REPO = Path(__file__).resolve().parent.parent
 SUBDIR = Path('data') / '干眼公众号'
 PAGES = 'https://dr-madi.github.io/hanganshama/'
@@ -68,7 +70,7 @@ def ready(src_dir):
 def copy_tree(src, dst):
     changed = False
     for f in src.rglob('*'):
-        if not f.is_file() or f.name == 'paste.html':
+        if not f.is_file() or f.name in ('paste.html', 'social.html') or 'social' in f.relative_to(src).parts:
             continue
         t = dst / f.relative_to(src)
         if t.exists() and t.read_bytes() == f.read_bytes():
@@ -96,7 +98,7 @@ body{{margin:0;background:#f2f2f2;font-family:-apple-system,"PingFang SC","Micro
 </style></head><body>
 <div class="bar"><b>{title}</b><br>
 <button id="copy-body">复制正文</button><button id="copy-title">复制标题</button>
-<a href="{cover}" download>下载封面</a> · <a href="{home}">返回列表</a>
+<a href="{cover}" download>下载封面</a> · <a href="social.html">小红书 / 抖音图文</a> · <a href="{home}">返回列表</a>
 <div class="tip">复制正文会把配图一起打包复制，到公众号编辑器里粘贴即可；个别图没粘上时，点一下那张图单独复制再粘贴。封面单独上传。发表前请通读正文、核对配图和医学引用。<span id="msg"></span></div></div>
 <div class="cover"><img src="{cover}" alt="封面"></div>
 <div class="page"><div id="article">{body}</div></div>
@@ -147,15 +149,21 @@ def render_index(dst_root, published):
             done.append((m.group(1), m.group(2), m.group(3)))
     listed = {d[2] for d in done}
     done += [('', published[f], f) for f in sorted(published) if f not in listed]
-    rows = '\n'.join('<li><a href="%s">%s</a> <small>%s</small></li>' % (
-        html.escape(urllib.parse.quote('%s/%s/paste.html' % (SUBDIR.as_posix(), f))), html.escape(t), html.escape(s))
-        for s, t, f in reversed(done))
+    rows = []
+    for style, title, folder in reversed(done):
+        base = urllib.parse.quote('%s/%s/' % (SUBDIR.as_posix(), folder))
+        social = ''
+        if (dst_root / folder / 'social.html').is_file():
+            social = ' · <a href="%ssocial.html#xiaohongshu">小红书</a> · <a href="%ssocial.html#douyin">抖音</a>' % (base, base)
+        rows.append('<li><strong>%s</strong> <small>%s</small><br><a href="%spaste.html">公众号</a>%s</li>' % (
+            html.escape(title), html.escape(style), base, social))
+    rows = '\n'.join(rows)
     (REPO / 'index.html').write_text('''<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex"><title>函干啥嘛粘贴版</title>
 <style>body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;max-width:640px;margin:24px auto;padding:0 16px;line-height:1.8}
-small{color:#888}</style></head><body>
-<h1>函干啥嘛 · 干眼科普</h1><p>最新的在最上面。点进去后「复制正文」，到公众号编辑器粘贴，审读后手动发表。</p>
+small{color:#888}li{margin-bottom:20px}</style></head><body>
+<h1>函干啥嘛 · 干眼科普</h1><p>最新的在最上面。公众号支持带图复制；小红书和抖音提供短文案、竖版图卡和下载包。均为待人工审读的草稿，发布时请开启 AI 内容声明。</p>
 <ul>
 %s
 </ul></body></html>
@@ -166,6 +174,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('workbench')
     ap.add_argument('--dry-run', action='store_true', help='只在本地生成，不拉取、不提交')
+    ap.add_argument('--refresh', action='store_true', help='重新渲染已有公众号页面')
     a = ap.parse_args()
     wb = Path(a.workbench).resolve()
 
@@ -187,13 +196,19 @@ def main():
         dst_dir = dst_root / folder
         changed = copy_tree(src_dir, dst_dir)
         try:
-            if changed or not (dst_dir / 'paste.html').exists():
+            if a.refresh or changed or not (dst_dir / 'paste.html').exists():
                 title, layout = render_paste(dst_dir, folder)
                 log('已生成粘贴版：%s（%s）%s' % (title, layout, page_url(folder, 'paste.html')))
         except RuntimeError as e:
             errors.append(str(e))
             log(str(e))
             continue
+        try:
+            if generate_social(dst_dir):
+                log('已生成小红书和抖音图文包：%s' % folder)
+        except (ValueError, OSError, RuntimeError) as e:
+            errors.append('%s 多平台生成失败：%s' % (folder, e))
+            log(errors[-1])
         md = article_md(dst_dir)
         published[folder] = next((l[2:].strip() for l in md.read_text(encoding='utf-8').splitlines()
                                   if l.startswith('# ')), md.stem)

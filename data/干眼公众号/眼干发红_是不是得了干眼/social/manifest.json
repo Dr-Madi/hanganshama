@@ -1,0 +1,22 @@
+{
+  "version": "1",
+  "fingerprint": "3a39417b6ca4673f08c4216cae41dca331e67de62c7b5d623ecb0df018233c10",
+  "files": [
+    "social/xiaohongshu/01-cover.png",
+    "social/xiaohongshu/02-01-dry-eye-symptoms.png",
+    "social/xiaohongshu/03-02-diagnosis-flow.png",
+    "social/xiaohongshu.txt",
+    "social/xiaohongshu.sources.txt",
+    "social/xiaohongshu.zip",
+    "social/douyin/01-cover.png",
+    "social/douyin/02-01-dry-eye-symptoms.png",
+    "social/douyin/03-02-diagnosis-flow.png",
+    "social/douyin.txt",
+    "social/douyin.sources.txt",
+    "social/douyin.zip",
+    "social.html"
+  ],
+  "status": "draft",
+  "ai_label": "yes",
+  "human_input": "待本人补充判断并审读"
+}
