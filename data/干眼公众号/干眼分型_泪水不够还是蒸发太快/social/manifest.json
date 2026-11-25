@@ -1,0 +1,24 @@
+{
+  "version": "1",
+  "fingerprint": "2d91f0f564d0031d9fd36066b55ae54dfeeafaae10685d1aee5c451cb41a6d6e",
+  "files": [
+    "social/xiaohongshu/01-cover.png",
+    "social/xiaohongshu/02-01-two-types.png",
+    "social/xiaohongshu/03-02-type-distribution.png",
+    "social/xiaohongshu/04-03-type-to-treatment.png",
+    "social/xiaohongshu.txt",
+    "social/xiaohongshu.sources.txt",
+    "social/xiaohongshu.zip",
+    "social/douyin/01-cover.png",
+    "social/douyin/02-01-two-types.png",
+    "social/douyin/03-02-type-distribution.png",
+    "social/douyin/04-03-type-to-treatment.png",
+    "social/douyin.txt",
+    "social/douyin.sources.txt",
+    "social/douyin.zip",
+    "social.html"
+  ],
+  "status": "draft",
+  "ai_label": "yes",
+  "human_input": "待本人补充判断并审读"
+}
