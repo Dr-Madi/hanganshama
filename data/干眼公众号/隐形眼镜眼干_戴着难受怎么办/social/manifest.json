@@ -1,0 +1,22 @@
+{
+  "version": "1",
+  "fingerprint": "9fe5ad212081cf1df7746a6f73df1b074acc66ad6531f3a6fc18cbc04d3802d0",
+  "files": [
+    "social/xiaohongshu/01-cover.png",
+    "social/xiaohongshu/02-01-prelens-tear-film.png",
+    "social/xiaohongshu/03-02-cld-management.png",
+    "social/xiaohongshu.txt",
+    "social/xiaohongshu.sources.txt",
+    "social/xiaohongshu.zip",
+    "social/douyin/01-cover.png",
+    "social/douyin/02-01-prelens-tear-film.png",
+    "social/douyin/03-02-cld-management.png",
+    "social/douyin.txt",
+    "social/douyin.sources.txt",
+    "social/douyin.zip",
+    "social.html"
+  ],
+  "status": "draft",
+  "ai_label": "yes",
+  "human_input": "待本人补充判断并审读"
+}

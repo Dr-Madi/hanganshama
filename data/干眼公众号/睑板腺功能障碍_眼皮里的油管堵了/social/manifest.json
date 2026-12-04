@@ -1,0 +1,24 @@
+{
+  "version": "1",
+  "fingerprint": "8eb061b20dade7c885c8d4975f411f8d4c0451bd059ab9024f258500ab7f7ed4",
+  "files": [
+    "social/xiaohongshu/01-cover.png",
+    "social/xiaohongshu/02-01-gland-location.png",
+    "social/xiaohongshu/03-02-normal-vs-blocked.png",
+    "social/xiaohongshu/04-03-gland-loss-grading.png",
+    "social/xiaohongshu.txt",
+    "social/xiaohongshu.sources.txt",
+    "social/xiaohongshu.zip",
+    "social/douyin/01-cover.png",
+    "social/douyin/02-01-gland-location.png",
+    "social/douyin/03-02-normal-vs-blocked.png",
+    "social/douyin/04-03-gland-loss-grading.png",
+    "social/douyin.txt",
+    "social/douyin.sources.txt",
+    "social/douyin.zip",
+    "social.html"
+  ],
+  "status": "draft",
+  "ai_label": "yes",
+  "human_input": "待本人补充判断并审读"
+}
