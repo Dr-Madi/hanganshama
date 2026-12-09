@@ -179,7 +179,7 @@ def card_bytes(source, title, caption, size, number, total, fontfile):
         draw.text((64, y), line, font=font, fill='#183e30')
         y += font.size + 12
     draw.line((64, height - 100, width - 64, height - 100), fill='#cbdad2', width=2)
-    draw.text((64, height - 78), '健康科普不替代诊疗 · AI 辅助配图', font=small, fill='#52685e')
+    draw.text((64, height - 78), '健康科普不替代诊疗 · ', font=small, fill='#52685e')
     out = io.BytesIO()
     canvas.save(out, format='PNG', optimize=True)
     return out.getvalue()
