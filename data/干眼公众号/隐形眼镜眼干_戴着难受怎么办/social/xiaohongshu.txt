@@ -1,35 +1,31 @@
 戴隐形眼镜总觉得眼干，怎么办
 
-把这几个常见问题摆清楚：
+这篇先记住：
 
 1. 不一定。戴镜时才觉得干、摘掉就舒服，更可能是“戴镜不适”；本来就有干眼、戴镜后加重，才是另一回事。两者要靠眼科检查来分。 [1]
 
 2. 因为镜片“插”进了泪膜里，把原本完整的一层泪膜分成了镜片前、镜片后两层，镜片前面那层更薄、更不稳定、蒸发得更快。 [1] [2] [8]
 
-3. 不是一律不能，但要先让眼科医生评估，干眼越重越要谨慎。 [3] [4]
-
-4. 先从“少戴一会儿”和“护理做对”开始，这两件事最简单，也最常被忽略。 [1] [8] [5] [7]
-
 健康科普不能替代诊疗；眼部不适请咨询眼科，眼痛、视力变化或明显怕光时请尽快就医。
 
-整理：函哥｜AI 辅助整理与配图
+整理：函哥
 
 #干眼 #眼健康 #健康科普
 
 参考文献：
 
-[1] Nichols JJ, Willcox MDP, Bron AJ, et al. The TFOS International Workshop on Contact Lens Discomfort: Executive Summary（https://doi.org/10.1167/iovs.13-13212）. Investigative Ophthalmology & Visual Science, 2013, 54(11): TFOS7-TFOS13. 国际专业报告，访问日期：2026-12-04.
+[1] Nichols JJ, et al. The TFOS International Workshop on Contact Lens Discomfort: Executive Summary. Investigative Ophthalmology & Visual Science, 2013.
 
-[2] Craig JP, Nelson JD, Azar DT, et al. TFOS DEWS II Report Executive Summary（https://doi.org/10.1016/j.jtos.2017.08.003）. The Ocular Surface, 2017, 15(4): 802-812. 国际专业报告，访问日期：2026-12-04.
+[2] Craig JP, et al. TFOS DEWS II Report Executive Summary. The Ocular Surface, 2017.
 
-[3] Jones L, Efron N, Bandamwar K, et al. TFOS Lifestyle: Impact of contact lenses on the ocular surface（https://doi.org/10.1016/j.jtos.2023.04.010）. The Ocular Surface, 2023, 29: 175-219. 国际专业报告（摘要），访问日期：2026-12-04.
+[3] Jones L, et al. TFOS Lifestyle: Impact of contact lenses on the ocular surface. The Ocular Surface, 2023.
 
-[4] American Academy of Ophthalmology. Dry Eye Syndrome Preferred Practice Pattern（https://aao.org/Assets/07558f65-8d1a-4b35-8350-3126f0d0fd01/638434228319570000/dry-eye-syndrome-ppp-pdf）. 临床指南（2023 年），访问日期：2026-12-04.
+[4] American Academy of Ophthalmology. Dry Eye Syndrome Preferred Practice Pattern. 2023.
 
-[5] Centers for Disease Control and Prevention. Preventing Eye Infections When Wearing Contacts（https://www.cdc.gov/contact-lenses/prevention/index.html）. 公共卫生机构科普页面，访问日期：2026-12-04.
+[5] Centers for Disease Control and Prevention. Preventing Eye Infections When Wearing Contacts.
 
-[6] Centers for Disease Control and Prevention. What Causes Contact Lens-related Eye Infections（https://www.cdc.gov/contact-lenses/causes/index.html）. 公共卫生机构科普页面（2025 年），访问日期：2026-12-04.
+[6] Centers for Disease Control and Prevention. What Causes Contact Lens-related Eye Infections. 2025.
 
-[7] Moorfields Eye Hospital NHS Foundation Trust. Care of your soft contact lenses（https://www.moorfields.nhs.uk/for-patients/visual-aids/contact-lenses/care-of-your-soft-contact-lenses）. 医院患者指南，访问日期：2026-12-04.
+[7] Moorfields Eye Hospital NHS Foundation Trust. Care of your soft contact lenses.
 
-[8] NHS. Dry eyes（https://www.nhs.uk/conditions/dry-eyes/）. 公共卫生机构科普页面（2025 年审阅），访问日期：2026-12-04.
+[8] NHS. Dry eyes. 2025.

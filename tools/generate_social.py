@@ -18,7 +18,8 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 REPO = Path(__file__).resolve().parent.parent
 SUBDIR = Path('data') / '干眼公众号'
-VERSION = '2'
+VERSION = '3'
+BODY_LIMIT = 1000  # 小红书正文上限；抖音图文描述沿用同一上限
 PLATFORMS = {'xiaohongshu': ('小红书', (1080, 1440)), 'douyin': ('抖音', (1080, 1920))}
 IMAGE = re.compile(r'!\[([^\]]*)\]\((imgs/[A-Za-z0-9._-]+\.(?:png|jpg|jpeg|webp))\)', re.I)
 REF = re.compile(r'\[(\d+)\]')
@@ -96,6 +97,29 @@ def read_article(folder):
     return {'title': title, 'points': points, 'references': references, 'images': images, 'md': md.name}
 
 
+def short_reference(ref):
+    """「作者. 标题. 期刊, 年份…. 类型，访问日期」精简为「第一作者等. 标题. 期刊, 年份.」。"""
+    ref = re.sub(r'（https?://[^）]*）|https?://\S+', '', ref).strip()
+    parts = ref.rstrip('.').split('. ')
+    if len(parts) < 3 or '访问日期' not in parts[-1]:
+        # 格式不规范时只去掉网址和访问日期，其余原样保留。
+        return re.sub(r'[，,]?\s*访问日期：[\d-]+[。.]?', '', ref).strip()
+    kind = parts.pop()
+    authors, title, rest = parts[0], parts[1], parts[2:]
+    names = authors.split(', ')
+    if len(names) > 1:
+        cjk = re.search(r'[一-鿿]', names[0])
+        authors = names[0] + ('等' if cjk else ', et al')
+    venue = ''
+    if rest:
+        m = re.match(r'(.+?, \d{4})', rest[0])
+        venue = m.group(1) if m else rest[0]
+    else:
+        year = re.search(r'(\d{4}) ?年', kind)
+        venue = year.group(1) if year else ''
+    return '. '.join(p for p in [authors, title, venue] if p) + '.'
+
+
 def make_copy(article, platform):
     # 标题限制采用保守上限；完整原题仍保存在来源说明和页面上。
     limit = 20 if platform == 'xiaohongshu' else 30
@@ -107,17 +131,18 @@ def make_copy(article, platform):
         title = first if len(first) <= limit and len(first) >= 5 else title[:limit - 1] + '…'
     count = 4 if platform == 'xiaohongshu' else 3
     selected = article['points'][:count]
-    body = ('把这几个常见问题摆清楚：\n\n' if platform == 'xiaohongshu' else '这一组图，带你看懂：\n\n')
-    body += '\n\n'.join('%s. %s' % (i + 1, p) for i, p in enumerate(selected))
-    # 控制图文描述长度时只去掉整段，绝不把「可能」「但」后的限制截掉。
-    while len(body) > 720 and len(selected) > 1:
-        selected.pop()
-        body = '这篇先记住：\n\n' + '\n\n'.join('%s. %s' % (i + 1, p) for i, p in enumerate(selected))
-    body += '\n\n' + DISCLAIMER + '\n\n整理：函哥｜AI 辅助整理与配图\n\n#干眼 #眼健康 #健康科普'
-    # 完整沿用公众号原文末尾的文献，保留原编号、顺序和链接；不参与正文缩减。
+    # 沿用公众号原文末尾的全部文献，保留原编号和顺序；文案里用精简格式，
+    # 带链接的完整版保留在来源文件里。
     ids = list(article['references'])
     sources = '\n\n'.join('[%s] %s' % (n, article['references'][n]) for n in ids)
-    body += '\n\n参考文献：\n\n' + sources
+    tail = ('\n\n' + DISCLAIMER + '\n\n整理：函哥\n\n#干眼 #眼健康 #健康科普\n\n参考文献：\n\n'
+            + '\n\n'.join('[%s] %s' % (n, short_reference(article['references'][n])) for n in ids))
+    intro = '把这几个常见问题摆清楚：\n\n' if platform == 'xiaohongshu' else '这一组图，带你看懂：\n\n'
+    body = intro + '\n\n'.join('%s. %s' % (i + 1, p) for i, p in enumerate(selected)) + tail
+    # 控制在平台字数上限内时只去掉整段，绝不把「可能」「但」后的限制截掉。
+    while len(body) >= BODY_LIMIT and len(selected) > 1:
+        selected.pop()
+        body = '这篇先记住：\n\n' + '\n\n'.join('%s. %s' % (i + 1, p) for i, p in enumerate(selected)) + tail
     return {'title': title, 'body': body, 'sources': sources, 'reference_ids': ids,
             'ai_label': 'yes', 'human_input': '待本人补充判断并审读', 'status': 'draft'}
 
@@ -218,7 +243,7 @@ PAGE = '''<!doctype html>
 <h1>__TITLE__</h1><p class="notice">公众号配图复用 · 两平台图文草稿 · 不含视频</p>
 <p class="notice">__REVIEW__ 原文医学来源沿用公众号稿件，本工具没有重新独立核验。图卡保留整张原图，不裁切医学标签。请按编号上传，发布由本人完成。</p>
 <div class="row" role="tablist" aria-label="发布平台"><button id="tab-xiaohongshu" role="tab" aria-controls="platform-panel" aria-selected="true">小红书 · 3:4</button><button id="tab-douyin" role="tab" aria-controls="platform-panel" aria-selected="false">抖音 · 9:16</button></div>
-<div class="workspace" id="platform-panel" role="tabpanel" aria-labelledby="tab-xiaohongshu"><section><h2 id="platform-name">小红书图文稿</h2><label for="post-title">标题</label><textarea id="post-title" readonly></textarea><button id="copy-title">复制标题</button><label for="post-body">正文、话题与参考文献</label><textarea id="post-body" readonly></textarea><div class="row"><button id="copy-body">复制文案</button><a class="download" id="bundle" download>下载图文包</a></div><p id="message" role="status" aria-live="polite"></p><details><summary>公众号原文参考文献</summary><div id="sources"></div></details><p class="notice">复制文案包含文末完整参考文献。图文包包含文案、来源、竖版图卡和公众号原图。网页中的复制不会带上图片，请下载后按顺序上传。</p></section>
+<div class="workspace" id="platform-panel" role="tabpanel" aria-labelledby="tab-xiaohongshu"><section><h2 id="platform-name">小红书图文稿</h2><label for="post-title">标题</label><textarea id="post-title" readonly></textarea><button id="copy-title">复制标题</button><label for="post-body">正文、话题与参考文献</label><textarea id="post-body" readonly></textarea><div class="row"><button id="copy-body">复制文案</button><a class="download" id="bundle" download>下载图文包</a></div><p id="message" role="status" aria-live="polite"></p><details><summary>公众号原文参考文献</summary><div id="sources"></div></details><p class="notice">复制文案文末附精简版参考文献（不含网址），带链接的完整版见上方「公众号原文参考文献」和图文包里的「来源.txt」。图文包包含文案、来源、竖版图卡和公众号原图。网页中的复制不会带上图片，请下载后按顺序上传。</p></section>
 <section><h2>发布图片 <span id="image-count"></span></h2><div class="gallery" id="gallery"></div><noscript>请开启 JavaScript 以切换平台。也可直接下载 <a href="social/xiaohongshu.zip">小红书图文包</a> 或 <a href="social/douyin.zip">抖音图文包</a>。</noscript></section></div>
 <footer>整理：函哥 · AI 辅助整理与配图 · 待人工审读及补充本人判断。标题、描述和卡片均为草稿，不代表已发布。</footer>
 </main><script id="social-data" type="application/json">__DATA__</script><script>
