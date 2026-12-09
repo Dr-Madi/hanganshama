@@ -18,7 +18,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 REPO = Path(__file__).resolve().parent.parent
 SUBDIR = Path('data') / '干眼公众号'
-VERSION = '1'
+VERSION = '2'
 PLATFORMS = {'xiaohongshu': ('小红书', (1080, 1440)), 'douyin': ('抖音', (1080, 1920))}
 IMAGE = re.compile(r'!\[([^\]]*)\]\((imgs/[A-Za-z0-9._-]+\.(?:png|jpg|jpeg|webp))\)', re.I)
 REF = re.compile(r'\[(\d+)\]')
@@ -109,14 +109,15 @@ def make_copy(article, platform):
     selected = article['points'][:count]
     body = ('把这几个常见问题摆清楚：\n\n' if platform == 'xiaohongshu' else '这一组图，带你看懂：\n\n')
     body += '\n\n'.join('%s. %s' % (i + 1, p) for i, p in enumerate(selected))
-    ids = list(dict.fromkeys(REF.findall(body)))
     # 控制图文描述长度时只去掉整段，绝不把「可能」「但」后的限制截掉。
     while len(body) > 720 and len(selected) > 1:
         selected.pop()
         body = '这篇先记住：\n\n' + '\n\n'.join('%s. %s' % (i + 1, p) for i, p in enumerate(selected))
-        ids = list(dict.fromkeys(REF.findall(body)))
     body += '\n\n' + DISCLAIMER + '\n\n整理：函哥｜AI 辅助整理与配图\n\n#干眼 #眼健康 #健康科普'
+    # 完整沿用公众号原文末尾的文献，保留原编号、顺序和链接；不参与正文缩减。
+    ids = list(article['references'])
     sources = '\n\n'.join('[%s] %s' % (n, article['references'][n]) for n in ids)
+    body += '\n\n参考文献：\n\n' + sources
     return {'title': title, 'body': body, 'sources': sources, 'reference_ids': ids,
             'ai_label': 'yes', 'human_input': '待本人补充判断并审读', 'status': 'draft'}
 
@@ -217,7 +218,7 @@ PAGE = '''<!doctype html>
 <h1>__TITLE__</h1><p class="notice">公众号配图复用 · 两平台图文草稿 · 不含视频</p>
 <p class="notice">__REVIEW__ 原文医学来源沿用公众号稿件，本工具没有重新独立核验。图卡保留整张原图，不裁切医学标签。请按编号上传，发布由本人完成。</p>
 <div class="row" role="tablist" aria-label="发布平台"><button id="tab-xiaohongshu" role="tab" aria-controls="platform-panel" aria-selected="true">小红书 · 3:4</button><button id="tab-douyin" role="tab" aria-controls="platform-panel" aria-selected="false">抖音 · 9:16</button></div>
-<div class="workspace" id="platform-panel" role="tabpanel" aria-labelledby="tab-xiaohongshu"><section><h2 id="platform-name">小红书图文稿</h2><label for="post-title">标题</label><textarea id="post-title" readonly></textarea><button id="copy-title">复制标题</button><label for="post-body">正文与话题</label><textarea id="post-body" readonly></textarea><div class="row"><button id="copy-body">复制文案</button><a class="download" id="bundle" download>下载图文包</a></div><p id="message" role="status" aria-live="polite"></p><details><summary>本条文案引用来源</summary><div id="sources"></div></details><p class="notice">图文包包含文案、来源、竖版图卡和公众号原图。网页中的复制不会带上图片，请下载后按顺序上传。</p></section>
+<div class="workspace" id="platform-panel" role="tabpanel" aria-labelledby="tab-xiaohongshu"><section><h2 id="platform-name">小红书图文稿</h2><label for="post-title">标题</label><textarea id="post-title" readonly></textarea><button id="copy-title">复制标题</button><label for="post-body">正文、话题与参考文献</label><textarea id="post-body" readonly></textarea><div class="row"><button id="copy-body">复制文案</button><a class="download" id="bundle" download>下载图文包</a></div><p id="message" role="status" aria-live="polite"></p><details><summary>公众号原文参考文献</summary><div id="sources"></div></details><p class="notice">复制文案包含文末完整参考文献。图文包包含文案、来源、竖版图卡和公众号原图。网页中的复制不会带上图片，请下载后按顺序上传。</p></section>
 <section><h2>发布图片 <span id="image-count"></span></h2><div class="gallery" id="gallery"></div><noscript>请开启 JavaScript 以切换平台。也可直接下载 <a href="social/xiaohongshu.zip">小红书图文包</a> 或 <a href="social/douyin.zip">抖音图文包</a>。</noscript></section></div>
 <footer>整理：函哥 · AI 辅助整理与配图 · 待人工审读及补充本人判断。标题、描述和卡片均为草稿，不代表已发布。</footer>
 </main><script id="social-data" type="application/json">__DATA__</script><script>
