@@ -1,7 +1,9 @@
 [1] American Academy of Ophthalmology. Dry Eye Syndrome Preferred Practice Pattern（https://aao.org/Assets/07558f65-8d1a-4b35-8350-3126f0d0fd01/638434228319570000/dry-eye-syndrome-ppp-pdf）. 临床指南（2023 年），访问日期：2026-12-02.
 
-[3] Ong ES, Alghamdi YA, Levitt RC, et al. Longitudinal Examination of Frequency of and Risk Factors for Severe Dry Eye Symptoms in US Veterans（https://doi.org/10.1001/jamaophthalmol.2016.4925）. JAMA Ophthalmology, 2017, 135(2): 116-123. 纵向研究，访问日期：2026-12-02.
-
 [2] Jones L, Craig JP, Markoulli M, et al. TFOS DEWS III: Management and Therapy（https://doi.org/10.1016/j.ajo.2025.05.039）. American Journal of Ophthalmology, 2025, 279: 289-386. 国际专业报告，访问日期：2026-12-02.
 
+[3] Ong ES, Alghamdi YA, Levitt RC, et al. Longitudinal Examination of Frequency of and Risk Factors for Severe Dry Eye Symptoms in US Veterans（https://doi.org/10.1001/jamaophthalmol.2016.4925）. JAMA Ophthalmology, 2017, 135(2): 116-123. 纵向研究，访问日期：2026-12-02.
+
 [4] Jones L, Downie LE, Korb D, et al. TFOS DEWS II Management and Therapy Report（https://doi.org/10.1016/j.jtos.2017.05.006）. The Ocular Surface, 2017, 15(3): 575-628. 国际专业报告，访问日期：2026-12-02.
+
+[5] NHS. Dry eyes（https://www.nhs.uk/conditions/dry-eyes/）. 公共卫生机构科普页面（2025 年审阅），访问日期：2026-12-02.
