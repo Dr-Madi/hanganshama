@@ -35,6 +35,9 @@ class SocialTests(unittest.TestCase):
 
 [1] 机构. [眼健康](https://example.org/source). 指南。
 
+[2] 机构. 原文的其他参考文献。
+访问日期：2026-11-27。https://example.org/other?lang=zh&year=2020
+
 *本文为健康科普。*
 ''', encoding='utf-8')
         return folder
@@ -48,6 +51,30 @@ class SocialTests(unittest.TestCase):
             self.assertEqual(post['ai_label'], 'yes')
             self.assertEqual(post['status'], 'draft')
 
+    def test_both_platforms_append_all_original_references(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            article = social.read_article(self.fixture(Path(tmp)))
+            expected = ('[1] 机构. 眼健康（https://example.org/source）. 指南。\n\n'
+                        '[2] 机构. 原文的其他参考文献。 访问日期：2026-11-27。'
+                        'https://example.org/other?lang=zh&year=2020')
+            for key in social.PLATFORMS:
+                with self.subTest(platform=key):
+                    post = social.make_copy(article, key)
+                    self.assertTrue(post['body'].endswith('\n\n参考文献：\n\n' + expected))
+                    self.assertEqual(post['sources'], expected)
+                    self.assertEqual(post['reference_ids'], ['1', '2'])
+                    self.assertNotIn('本文为健康科普', post['body'])
+
+    def test_long_references_are_not_truncated_with_body(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            article = social.read_article(self.fixture(Path(tmp)))
+            article['references']['2'] += '完整出处与访问链接。' * 150
+            for key in social.PLATFORMS:
+                with self.subTest(platform=key):
+                    post = social.make_copy(article, key)
+                    self.assertGreater(len(post['body']), 1000)
+                    self.assertTrue(post['body'].endswith(article['references']['2']))
+
     def test_rejects_missing_image(self):
         with tempfile.TemporaryDirectory() as tmp:
             folder = self.fixture(Path(tmp))
@@ -59,7 +86,7 @@ class SocialTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             folder = self.fixture(Path(tmp))
             path = folder / '正文.md'
-            path.write_text(path.read_text(encoding='utf-8').replace('判断 [1]', '判断 [2]'), encoding='utf-8')
+            path.write_text(path.read_text(encoding='utf-8').replace('判断 [1]', '判断 [99]'), encoding='utf-8')
             with self.assertRaises(ValueError):
                 social.read_article(folder)
 
@@ -107,7 +134,13 @@ class SocialTests(unittest.TestCase):
             for key, (_, size) in social.PLATFORMS.items():
                 post = data['platforms'][key]
                 self.assertLessEqual(len(post['title']), 20 if key == 'xiaohongshu' else 30)
-                self.assertLess(len(post['body']), 1000)
+                self.assertLess(len(post['body'].split('\n\n参考文献：\n\n')[0]), 1000)
+                expected_sources = '\n\n'.join('[%s] %s' % item for item in article['references'].items())
+                self.assertTrue(post['body'].endswith('\n\n参考文献：\n\n' + expected_sources))
+                self.assertEqual(post['sources'], expected_sources)
+                text = post['title'] + '\n\n' + post['body']
+                self.assertEqual((folder / ('social/' + key + '.txt')).read_text(encoding='utf-8'), text)
+                self.assertEqual((folder / ('social/' + key + '.sources.txt')).read_text(encoding='utf-8'), expected_sources)
                 self.assertEqual(len(post['images']), len(article['images']))
                 self.assertTrue(set(social.REF.findall(post['body'])) <= set(article['references']))
                 for item in post['images']:
@@ -116,6 +149,8 @@ class SocialTests(unittest.TestCase):
                         self.assertEqual(im.size, size)
                 with zipfile.ZipFile(folder / ('social/' + key + '.zip')) as archive:
                     self.assertIsNone(archive.testzip())
+                    self.assertEqual(archive.read('文案.txt').decode('utf-8'), text)
+                    self.assertEqual(archive.read('来源.txt').decode('utf-8'), expected_sources)
                     self.assertEqual(sum(name.startswith('originals/') for name in archive.namelist()), len(article['images']))
 
 
